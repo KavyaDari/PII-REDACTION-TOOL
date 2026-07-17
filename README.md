@@ -1,0 +1,5 @@
+PII Redaction Tool
+
+This project implements a hybrid PII redaction pipeline for Microsoft Word (.docx) documents. It combines Regex for structured entities (email addresses, phone numbers, IP addresses, credit card numbers, SSNs, and dates of birth), spaCy Named Entity Recognition (NER) for person and organization detection, and Microsoft Presidio for additional PII detection. The detected entities are merged to remove duplicates and replaced with realistic synthetic values generated using the Faker library while preserving the original document structure.
+
+A deterministic replacement strategy ensures that repeated occurrences of the same entity are replaced consistently throughout the document. During evaluation, the system achieved good coverage across the required PII categories. The primary trade-off observed was occasional false positives, where generic legal or financial terms (e.g., "Offer" or "Company") were classified as organizations by the NER models, resulting in conservative over-redaction. This approach prioritizes minimizing PII leakage at the cost of a slight reduction in precision.

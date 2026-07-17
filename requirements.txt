@@ -1,0 +1,4 @@
+python-docx>=0.8.11
+spacy>=3.7.0
+presidio-analyzer>=2.2.351
+faker>=22.0.0
